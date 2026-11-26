@@ -16,6 +16,7 @@ import { ConfigService } from '@nestjs/config';
 // curl localhost:13001/hello => con esto ejecutamos un metodo en esa aplicacion
 // docker pull => nos sirve para bajar una imagen
 // docker push lubiano83/curso-contenedores:latest => esto es para subir una imagen
+// docker login => nos permite ingresar un codigo para el login
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
