@@ -252,3 +252,4 @@ WordPress se publica en `http://localhost:8080`. Los archivos de
 `wordpress_db_password` para `user_wordpress`. El healthcheck usa `mysqladmin ping`:
 comprueba que el servidor responde, sin garantizar que la autenticacion o las
 consultas de WordPress funcionen.
+# Curso-Docker
