@@ -3,6 +3,18 @@ import { AppModule } from './app.module';
 import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
+// npm install -g pnpm@latest
+// pnpm install
+// pnpm start
+// pnpm test
+// pnpm lint
+// pnpm build
+// node dist/main.js => con esto ejecutamos la aplicacion manualmente cuando estamos adentro
+// docker build -t curso-contenedores . => creamos la imagen
+// docker run --rm curso-contenedores . => con esto ejecutamos la imagen
+// docker run --rm -p 13001:3000 curso-contenedores . => con esto ejecutamos la imagen en un puerto especifico
+// curl localhost:13001/hello => con esto ejecutamos un metodo en esa aplicacion
+
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const configService = app.get(ConfigService);
