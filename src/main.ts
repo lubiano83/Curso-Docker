@@ -17,6 +17,8 @@ import { ConfigService } from '@nestjs/config';
 // docker pull => nos sirve para bajar una imagen
 // docker push lubiano83/curso-contenedores:latest => esto es para subir una imagen
 // docker login => nos permite ingresar un codigo para el login
+// docker logout => nos sirve para cerrar sesion
+// docker login -u lubiano83 => nos sirve para logear con un usuario especifico metiendo el token que se genera en docker desktop
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
