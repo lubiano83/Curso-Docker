@@ -19,6 +19,7 @@ import { ConfigService } from '@nestjs/config';
 // docker login => nos permite ingresar un codigo para el login
 // docker logout => nos sirve para cerrar sesion
 // docker login -u lubiano83 => nos sirve para logear con un usuario especifico metiendo el token que se genera en docker desktop
+// docker tag curso-contenedores:latest lubiano83/curso-contenedores:latest => con esto con solo una imagen creada la podemos encontrar con 2 nombres distintos
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
