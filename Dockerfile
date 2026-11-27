@@ -1,3 +1,4 @@
+# esto lo utilizamos para generar una imagen
 # imagen 1: copia todo y ejecuta test, lint, build, etc
 FROM node:24 AS builder
 WORKDIR /usr/app
