@@ -45,7 +45,10 @@ import { ConfigService } from '@nestjs/config';
 // kubectl get deployments.apps => Lista todos los Deployments del namespace actual, mostrando su nombre, cantidad de réplicas listas, réplicas actualizadas, réplicas disponibles y tiempo transcurrido desde su creación.
 // kubectl get deployments.apps -o wide => Lista todos los Deployments del namespace actual, mostrando información adicional como la cantidad de réplicas, los contenedores, las imágenes utilizadas y los selectores de etiquetas (labels).
 // kubectl describe pod webapps-754c56dcbf-hnsgq => Muestra información detallada del Pod webapps-754c56dcbf-hnsgq, incluyendo su estado, nodo asignado, dirección IP, etiquetas, contenedores, imágenes, puertos, condiciones y eventos asociados.
-// 
+// kubectl expose deployment webapps --name=nginx-service --port=80 --target-port=80 --type=ClusterIP => Crea un Service de tipo ClusterIP que expone el Deployment webapps mediante una IP interna del clúster, distribuyendo el tráfico entre sus Pods disponibles y redirigiendo las peticiones desde el puerto 80 del Service al puerto 80 de los contenedores.
+// kubectl get svc => Lista todos los Services del namespace actual, mostrando su nombre, tipo, IP interna (ClusterIP), IP externa, puertos y tiempo desde su creación. Es la forma abreviada de kubectl get services.
+// kubectl describe service nginx-service => Muestra información detallada del Service nginx-service, incluyendo su tipo, IP interna, puertos, selectores, endpoints de los Pods asociados y eventos registrados.
+// kubectl scale deployment webapps --replicas=5 => Modifica la cantidad de réplicas del Deployment webapps a 5 Pods, permitiendo escalar horizontalmente la aplicación sin interrumpir el servicio.
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
