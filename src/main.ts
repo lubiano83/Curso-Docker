@@ -31,12 +31,21 @@ import { ConfigService } from '@nestjs/config';
 // kubectl get pods -A => Versión abreviada de --all-namespaces.
 // kubectl get nodes => Lista todos los nodos del clúster de Kubernetes, mostrando su estado, rol, antigüedad y versión.
 // kubectl get nodes -o wide => Lista todos los nodos del clúster de Kubernetes con información adicional, como IP interna, IP externa, sistema operativo, versión del kernel y runtime de contenedores.
+// kubectl get nodes -o wide --show-labels => Lista todos los nodos del clúster de Kubernetes con información adicional, como IP interna, IP externa, sistema operativo, versión del kernel y runtime de contenedores, incluyendo todas las etiquetas (labels) asignadas a cada nodo.
 // kubectl cluster-info => Muestra información del clúster de Kubernetes, incluyendo la dirección del Control Plane y de los servicios principales, como CoreDNS.
 // code .kube/config => Abre en Visual Studio Code el archivo de configuración de Kubernetes, que contiene los clústeres, usuarios, contextos y credenciales de acceso.
 // kubectl config set-context --current --namespace kube-system => Establece kube-system como namespace predeterminado del contexto actual de Kubernetes.
 // kubectl create namespace curso-contenedores => Crea un nuevo namespace llamado curso-contenedores dentro del clúster de Kubernetes.
 // kubectl apply -f kubernetes.yaml => Crea o actualiza los recursos de Kubernetes definidos en el archivo kubernetes.yaml.
 // kubectl delete namespace curso-contenedores => Elimina el namespace curso-contenedores y todos los recursos contenidos en él, incluyendo pods, deployments, services y configmaps.
+// kubectl run webappp-nginx --image=nginx --port=80 --labels=app=webapps => Crea un Pod llamado webappp-nginx utilizando la imagen de Nginx, declarando el puerto 80 del contenedor y asignándole la etiqueta app=webapps.
+// kubectl run webapp-nginx --image=ghcr.io/usuario/nginx --port=80 --labels=app=webapps => Crea un Pod llamado webappp-nginx utilizando una imagen almacenada en GitHub Container Registry (GHCR), declarando el puerto 80 del contenedor y asignándole la etiqueta app=webapps.
+// kubectl port-forward pods/webapp-nginx 18080:80 => Redirige el tráfico del puerto 18080 de la máquina local hacia el puerto 80 del Pod webapp-nginx, permitiendo acceder a la aplicación desde fuera del clúster de Kubernetes.
+// kubectl create deployment webapps --image=nginx --replicas 3 --port 80 => Crea un Deployment llamado webapps utilizando la imagen de Nginx, estableciendo 3 réplicas de Pods y declarando el puerto 80 de sus contenedores.
+// kubectl get deployments.apps => Lista todos los Deployments del namespace actual, mostrando su nombre, cantidad de réplicas listas, réplicas actualizadas, réplicas disponibles y tiempo transcurrido desde su creación.
+// kubectl get deployments.apps -o wide => Lista todos los Deployments del namespace actual, mostrando información adicional como la cantidad de réplicas, los contenedores, las imágenes utilizadas y los selectores de etiquetas (labels).
+// kubectl describe pod webapps-754c56dcbf-hnsgq => Muestra información detallada del Pod webapps-754c56dcbf-hnsgq, incluyendo su estado, nodo asignado, dirección IP, etiquetas, contenedores, imágenes, puertos, condiciones y eventos asociados.
+// 
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
