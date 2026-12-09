@@ -36,6 +36,7 @@ import { ConfigService } from '@nestjs/config';
 // code .kube/config => Abre en Visual Studio Code el archivo de configuración de Kubernetes, que contiene los clústeres, usuarios, contextos y credenciales de acceso.
 // kubectl config set-context --current --namespace kube-system => Establece kube-system como namespace predeterminado del contexto actual de Kubernetes.
 // kubectl create namespace curso-contenedores => Crea un nuevo namespace llamado curso-contenedores dentro del clúster de Kubernetes.
+// kubectl describe namespace curso-contenedores => Muestra los detalles y las condiciones del namespace para identificar qué puede estar retrasando su eliminación si sigue en Terminating.
 // kubectl apply -f kubernetes.yaml => Crea o actualiza los recursos de Kubernetes definidos en el archivo kubernetes.yaml.
 // kubectl delete namespace curso-contenedores => Elimina el namespace curso-contenedores y todos los recursos contenidos en él, incluyendo pods, deployments, services y configmaps.
 // kubectl run webappp-nginx --image=nginx --port=80 --labels=app=webapps => Crea un Pod llamado webappp-nginx utilizando la imagen de Nginx, declarando el puerto 80 del contenedor y asignándole la etiqueta app=webapps.
@@ -49,6 +50,12 @@ import { ConfigService } from '@nestjs/config';
 // kubectl get svc => Lista todos los Services del namespace actual, mostrando su nombre, tipo, IP interna (ClusterIP), IP externa, puertos y tiempo desde su creación. Es la forma abreviada de kubectl get services.
 // kubectl describe service nginx-service => Muestra información detallada del Service nginx-service, incluyendo su tipo, IP interna, puertos, selectores, endpoints de los Pods asociados y eventos registrados.
 // kubectl scale deployment webapps --replicas=5 => Modifica la cantidad de réplicas del Deployment webapps a 5 Pods, permitiendo escalar horizontalmente la aplicación sin interrumpir el servicio.
+// kubectl run curl-pod --rm -ti --image=curlimages/curl -- sh => Crea un pod temporal con curl, abre una terminal interactiva para probar la conectividad desde dentro del clúster y elimina el pod al salir.
+// curl nginx-service.curso-contenedores => Envía una petición HTTP al servicio nginx-service del namespace curso-contenedores desde dentro del clúster y muestra el cuerpo de la respuesta.
+// kubectl expose deployment webapps --name=webapps-service --type=ClusterIP --port=80 --target-port=3000 -n curso-contenedores => Crea el servicio interno webapps-service en el namespace curso-contenedores y dirige el tráfico del puerto 80 al puerto 3000 de los pods del Deployment webapps.
+// kubectl delete pod webapp-nginx => Elimina el pod webapp-nginx del namespace actual.
+// kubectl delete svc nginx-service => Elimina el Service nginx-service del namespace actual. Los pods asociados siguen ejecutándose.
+// kubectl delete deployment webapps -n default => Elimina el Deployment webapps del namespace default, junto con su ReplicaSet y los pods asociados.
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
