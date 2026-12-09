@@ -56,6 +56,17 @@ import { ConfigService } from '@nestjs/config';
 // kubectl delete pod webapp-nginx => Elimina el pod webapp-nginx del namespace actual.
 // kubectl delete svc nginx-service => Elimina el Service nginx-service del namespace actual. Los pods asociados siguen ejecutándose.
 // kubectl delete deployment webapps -n default => Elimina el Deployment webapps del namespace default, junto con su ReplicaSet y los pods asociados.
+// kubectl exec -ti curso-contenedores-6744c6cb85-5clv4 -- sh => Abre una terminal interactiva dentro del contenedor del pod indicado para ejecutar comandos.
+// kubectl create configmap curso-contenedores-config --from-env-file=.env => Crea un ConfigMap llamado curso-contenedores-config con los pares clave=valor del archivo .env.
+// kubectl get configmaps => Lista los ConfigMaps del namespace actual.
+// kubectl describe configmaps curso-contenedores-config => Muestra los detalles del ConfigMap curso-contenedores-config, incluidos sus pares clave=valor, en el namespace actual.
+// kubectl delete configmaps curso-contenedores-config => Elimina el ConfigMap curso-contenedores-config del namespace actual.
+// kubectl create configmap curso-contenedores-config --from-literal AMBIENTE=dev => Crea el ConfigMap curso-contenedores-config en el namespace actual con la clave AMBIENTE y el valor dev.
+// kubectl rollout restart deployment curso-contenedores => Reemplaza los pods del Deployment curso-contenedores en el namespace actual según su estrategia de actualización, para que los nuevos pods carguen los valores vigentes del ConfigMap si lo usan como variables de entorno.
+// kubectl get secret => Lista los Secrets del namespace actual y muestra su nombre, tipo, cantidad de claves y antigüedad.
+// kubectl create secret generic curso-contenedores-secret --from-env-file=.env => Crea un Secret llamado curso-contenedores-secret en el namespace actual con los pares clave=valor del archivo .env.
+// kubectl describe secret curso-contenedores-secret => Muestra el tipo, los metadatos y las claves del Secret en el namespace actual, con el tamaño en bytes de cada valor sin revelar su contenido.
+// kubectl delete secret curso-contenedores-secret => Elimina el Secret curso-contenedores-secret del namespace actual.
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);

@@ -5,6 +5,26 @@ metadata:
   labels:
     app: curso-contenedores
 ---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: curso-contenedores-config
+data:
+  AMBIENTE: develop
+  DB_HOST: curso-contenedores-postgres
+  DB_PORT: "5432"
+  DB_USERNAME: pguser-app
+  DB_NAME: cursodb
+  ENABLE_DB: "false"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: curso-contenedores-secret
+type: Opaque
+stringData:
+  DB_PASSWORD: pgpassword-app
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -32,7 +52,59 @@ spec:
             - name: PORT
               value: "3000"
             - name: AMBIENTE
-              value: dev
+              valueFrom:
+                configMapKeyRef:
+                  name: curso-contenedores-config
+                  key: AMBIENTE
+            - name: DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: curso-contenedores-config
+                  key: DB_HOST
+            - name: DB_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: curso-contenedores-config
+                  key: DB_PORT
+            - name: DB_USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: curso-contenedores-config
+                  key: DB_USERNAME
+            - name: DB_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: curso-contenedores-config
+                  key: DB_NAME
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: curso-contenedores-secret
+                  key: DB_PASSWORD
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+                path: /health/live
+                port: 3000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          
 ---
 apiVersion: v1
 kind: Service
