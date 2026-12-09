@@ -67,6 +67,12 @@ import { ConfigService } from '@nestjs/config';
 // kubectl create secret generic curso-contenedores-secret --from-env-file=.env => Crea un Secret llamado curso-contenedores-secret en el namespace actual con los pares clave=valor del archivo .env.
 // kubectl describe secret curso-contenedores-secret => Muestra el tipo, los metadatos y las claves del Secret en el namespace actual, con el tamaño en bytes de cada valor sin revelar su contenido.
 // kubectl delete secret curso-contenedores-secret => Elimina el Secret curso-contenedores-secret del namespace actual.
+// kubectl get ingressclasses => Lista las clases de Ingress del clúster y el controlador asociado a cada una.
+// kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.15.1/deploy/static/provider/cloud/deploy.yaml => Crea o actualiza el controlador Ingress NGINX (v1.15.1) en el clúster actual con un Service de tipo LoadBalancer.
+// curl -k https://localhost:443 => Envía una solicitud HTTPS a localhost por el puerto 443 sin verificar el certificado TLS del servidor.
+// curl -H "Host: app.local" localhost => Envía una solicitud HTTP a localhost (puerto 80) con el encabezado Host: app.local para probar la regla del Ingress sin configurar DNS ni editar /etc/hosts.
+// kubectl config set-context --current --namespace curso-contenedores => Configura curso-contenedores como el namespace predeterminado del contexto actual, para ejecutar comandos como kubectl get pod sin indicar -n.
+// code ~/.kube/config => Abre en Visual Studio Code el archivo de configuración predeterminado de kubectl, donde se guardan los clústeres, usuarios y contextos.
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
