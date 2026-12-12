@@ -73,6 +73,15 @@ import { ConfigService } from '@nestjs/config';
 // curl -H "Host: app.local" localhost => Envía una solicitud HTTP a localhost (puerto 80) con el encabezado Host: app.local para probar la regla del Ingress sin configurar DNS ni editar /etc/hosts.
 // kubectl config set-context --current --namespace curso-contenedores => Configura curso-contenedores como el namespace predeterminado del contexto actual, para ejecutar comandos como kubectl get pod sin indicar -n.
 // code ~/.kube/config => Abre en Visual Studio Code el archivo de configuración predeterminado de kubectl, donde se guardan los clústeres, usuarios y contextos.
+// sudo vi /etc/hosts => Abre el archivo hosts con permisos de administrador para asociar nombres de dominio a direcciones IP de forma local.
+// i => Entrar en modo de edición.
+// Shift + a => Entrar en modo de edición.
+// Esc => Salir del modo de edición.
+// :wq + Enter => Guardar los cambios y salir.
+// :q! + Enter => Salir sin guardar los cambios.
+// kubectl logs curso-contenedores-6985575999-7p8jv => Muestra los registros (logs) del contenedor del Pod especificado en el namespace actual.
+// kubectl get deployments.apps => Lista los Deployments del namespace actual, mostrando las réplicas listas, actualizadas, disponibles y la antigüedad de cada Deployment.
+
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -81,5 +90,5 @@ async function bootstrap() {
   await app.listen(port);
   const logger = new Logger('bootstrap');
   logger.log(`Listening on ${await app.getUrl()}`);
-}
+};
 bootstrap().catch((e) => console.log(`Error al iniciar la aplicacion: ${e}`));
