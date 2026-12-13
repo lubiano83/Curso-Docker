@@ -49,7 +49,7 @@ spec:
               command:
                 - sh
                 - -c
-                - pg_idready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
+                - pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
             initialDelaySeconds: 5
             periodSeconds: 5
             timeoutSeconds: 3
@@ -59,11 +59,18 @@ spec:
               command:
                 - sh
                 - -c
-                - pg_idready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
+                - pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
             initialDelaySeconds: 30
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 10
+          volumeMounts:
+            - name: postgres-storage
+              mountPath: /var/lib/postgresql
+      volumes:
+        - name: postgres-storage
+          persistentVolumeClaim:
+            claimName: curso-contenedores-postgres-pvc
 ---
 apiVersion: v1
 kind: Service
@@ -95,4 +102,3 @@ spec:
   resources:
     requests:
       storage: 1G
-

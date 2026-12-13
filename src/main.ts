@@ -22,6 +22,7 @@ import { ConfigService } from '@nestjs/config';
 // docker tag curso-contenedores:latest lubiano83/curso-contenedores:latest => con esto con solo una imagen creada la podemos encontrar con 2 nombres distintos
 // docker login -u lubiano83 ghcr.io => esto es para hacer login en github
 // docker tag curso-contenedores:latest ghcr.io/lubiano83/curso-contenedores:latest => para subir a github
+// docker stats => Muestra en tiempo real el consumo de recursos de los contenedores en ejecución, incluyendo CPU, memoria RAM, tráfico de red, lectura y escritura en disco y cantidad de procesos.
 
 // kubectl get pod => Lista los pods del namespace actual y muestra su estado
 // kubectl get namespaces => Lista todos los namespaces existentes en el clúster de Kubernetes.
@@ -81,7 +82,9 @@ import { ConfigService } from '@nestjs/config';
 // :q! + Enter => Salir sin guardar los cambios.
 // kubectl logs curso-contenedores-6985575999-7p8jv => Muestra los registros (logs) del contenedor del Pod especificado en el namespace actual.
 // kubectl get deployments.apps => Lista los Deployments del namespace actual, mostrando las réplicas listas, actualizadas, disponibles y la antigüedad de cada Deployment.
-
+// kubectl get storageclasses => Lista las clases de almacenamiento disponibles en el clúster de Kubernetes, mostrando el proveedor de almacenamiento, la política de recuperación, el modo de vinculación de volúmenes y si permiten ampliar su capacidad.
+// kubectl describe pod curso-contenedores-postgres-7778ffd476-xsnvl => Muestra información detallada del pod de PostgreSQL, incluyendo su estado, configuración, contenedores, variables de entorno, recursos, volúmenes, comprobaciones de salud y eventos para diagnosticar posibles errores.
+// kubectl top =>
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);

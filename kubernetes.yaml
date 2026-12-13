@@ -83,7 +83,7 @@ spec:
                   key: DB_PASSWORD
             - name: ENABLE_DB
               valueFrom:
-                secretKeyRef:
+                configMapKeyRef:
                   name: curso-contenedores-config
                   key: ENABLE_DB
           resources:
