@@ -15,6 +15,11 @@ pipeline {
                 sh 'echo "saludos otra vez desde el terminal en mi segundo stage de jenkins"'
             }
         }
+         stage("tercer paso") {
+            steps {
+                sh "node -v"
+            }
+        }
     }
 
 }
