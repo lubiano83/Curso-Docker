@@ -17,7 +17,7 @@ pipeline {
         }
         stage("CI - Instalación de dependencias") {
             steps {
-                sh 'pnpm, install --frozen-lockfile'
+                sh 'pnpm install --frozen-lockfile'
             }
         }
          stage("tercer paso") {
