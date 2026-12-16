@@ -2,15 +2,17 @@ pipeline {
     
     agent {
         kubernetes {
+            defaultContainer 'node-tool'
             yamlFile 'agent-node.yaml'
         }
     }
 
     stages {
-        stage("primer paso") {
+        stage("Activación de pnpm") {
             steps {
-                sh 'echo "saludos desde el terminal en mi primer stage de jenkins"'
-                sh 'echo "saludos otra vez desde el terminal en mi primer stage de jenkins"'
+                sh 'npm install -g pnpm@latest'
+                sh 'pnpm --version'
+                sh 'node --version'
             }
         }
         stage("segundo paso") {
