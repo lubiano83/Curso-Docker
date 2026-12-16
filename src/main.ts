@@ -93,5 +93,5 @@ async function bootstrap() {
   await app.listen(port);
   const logger = new Logger('bootstrap');
   logger.log(`Listening on ${await app.getUrl()}`);
-};
+}
 bootstrap().catch((e) => console.log(`Error al iniciar la aplicacion: ${e}`));
