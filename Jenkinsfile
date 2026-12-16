@@ -44,7 +44,7 @@ pipeline {
                     --frontend dockerfile.v0 \
                     --local context=. \
                     --local dockerfile=. \
-                    --output type=image, "name=lubiano83/curso-contenedores:latest"
+                    --output type=image,"name=lubiano83/curso-contenedores:latest"
                     '''
                 }
             }
