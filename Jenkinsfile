@@ -22,17 +22,17 @@ pipeline {
         }
         stage("CI - Ejecución de lint") {
             steps {
-                sh ' pnpm lint'
+                sh 'pnpm lint'
             }
         }
         stage("CI - Ejecución de test") {
             steps {
-                sh ' pnpm test'
+                sh 'pnpm test'
             }
         }
         stage("CI - Construcción de aplicacion") {
             steps {
-                sh ' pnpm build'
+                sh 'pnpm build'
             }
         }
     }
