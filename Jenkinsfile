@@ -20,11 +20,9 @@ pipeline {
                 sh 'pnpm install --frozen-lockfile'
             }
         }
-         stage("tercer paso") {
+         stage("CI - Construcción de aplicacion") {
             steps {
-                container("node-tool") {
-                    sh "node -v"
-                }
+                sh ' pnpm build'
             }
         }
     }
