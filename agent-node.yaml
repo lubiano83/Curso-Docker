@@ -26,3 +26,14 @@ spec:
         limits:
           cpu: "1000m"
           memory: "512Mi"
+    - name: moby/buildkit:rootless
+      resources:
+        command:
+          - cat
+        tty: true
+        requests:
+          cpu: "500m"
+          memory: "256Mi"
+        limits:
+          cpu: "2000m"
+          memory: "2Gi"
