@@ -10,7 +10,7 @@ pipeline {
     stages {
         stage("Activación de pnpm") {
             steps {
-                sh 'npm install -g pnpm@latest'
+                sh 'corepack enable'
                 sh 'pnpm --version'
                 sh 'node --version'
             }
