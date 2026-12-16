@@ -20,7 +20,17 @@ pipeline {
                 sh 'pnpm install --frozen-lockfile'
             }
         }
-         stage("CI - Construcción de aplicacion") {
+        stage("CI - Ejecución de lint") {
+            steps {
+                sh ' pnpm lint'
+            }
+        }
+        stage("CI - Ejecución de test") {
+            steps {
+                sh ' pnpm test'
+            }
+        }
+        stage("CI - Construcción de aplicacion") {
             steps {
                 sh ' pnpm build'
             }
