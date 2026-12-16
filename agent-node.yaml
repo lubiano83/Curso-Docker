@@ -27,10 +27,10 @@ spec:
           cpu: "1000m"
           memory: "512Mi"
     - name: moby/buildkit:rootless
+      command:
+        - cat
+      tty: true
       resources:
-        command:
-          - cat
-        tty: true
         requests:
           cpu: "500m"
           memory: "256Mi"
