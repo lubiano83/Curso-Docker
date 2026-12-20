@@ -7,7 +7,7 @@ pipeline {
         }
     }
 
-    enviroment {
+    environment {
         DH_REPO= 'lubiano83/curso-contenedores'
         K8S_NAMESPACE = 'curso-contenedores'
     }
