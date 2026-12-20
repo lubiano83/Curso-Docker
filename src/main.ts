@@ -162,6 +162,7 @@ import { ConfigService } from '@nestjs/config';
 // curl -H "Host: app.local" localhost => Envía una solicitud HTTP a localhost (puerto 80) con el encabezado Host: app.local para probar la regla del Ingress sin configurar DNS ni editar /etc/hosts.
 // kubectl config set-context --current --namespace curso-contenedores => Configura curso-contenedores como el namespace predeterminado del contexto actual, para ejecutar comandos como kubectl get pod sin indicar -n.
 // code ~/.kube/config => Abre en Visual Studio Code el archivo de configuración predeterminado de kubectl, donde se guardan los clústeres, usuarios y contextos.
+// kubectl config get-contexts => Lista todos los contextos de Kubernetes configurados en el archivo kubeconfig, mostrando el clúster, usuario y namespace asociado a cada uno. El contexto activo se identifica con un asterisco (*).
 // sudo vi /etc/hosts => Abre el archivo hosts con permisos de administrador para asociar nombres de dominio a direcciones IP de forma local.
 // i => Entrar en modo de edición.
 // Shift + a => Entrar en modo de edición.

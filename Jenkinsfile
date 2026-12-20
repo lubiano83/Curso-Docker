@@ -8,7 +8,7 @@ pipeline {
     }
 
     environment {
-        DH_REPO= 'lubiano83/curso-contenedores'
+        DH_REPO = 'lubiano83/curso-contenedores'
         K8S_NAMESPACE = 'curso-contenedores'
     }
 
@@ -53,6 +53,19 @@ pipeline {
                     --local dockerfile=. \
                     --output type=image,"name=${DH_REPO}:${IMAGE_TAG}",push=true
                     '''
+                }
+            }
+        }
+        stage("CD - Despliegue continuo") {
+            steps {
+                container('kubectl-tool') {
+                    withKubeConfig([credentialsId: 'kubernetes-config']) {
+                        sh '''
+                            IMAGE_TAG="${GIT_COMMIT:0:7}"
+                            kubectl -n ${K8S_NAMESPACE} set image deployment/curso-contenedores curso-contenedores=${DH_REPO}:${IMAGE_TAG}
+                            
+                        '''
+                    }
                 }
             }
         }
