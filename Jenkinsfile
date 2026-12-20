@@ -56,14 +56,23 @@ pipeline {
                 }
             }
         }
-        stage("CD - Despliegue continuo") {
+       stage("CD - Despliegue continuo") {
             steps {
                 container('kubectl-tool') {
-                    withKubeConfig([credentialsId: 'kubernetes-config']) {
+                    withKubeConfig([
+                        credentialsId: 'kubernetes-config',
+                        serverUrl: 'https://kubernetes.default.svc:443',
+                        namespace: "${K8S_NAMESPACE}"
+                    ]) {
                         sh '''
                             IMAGE_TAG="${GIT_COMMIT:0:7}"
-                            kubectl -n ${K8S_NAMESPACE} set image deployment/curso-contenedores curso-contenedores=${DH_REPO}:${IMAGE_TAG}
-                            kubectl -n ${K8S_NAMESPACE} rollout status deployment/curso-contenedores
+
+                            kubectl get deployments
+
+                            kubectl set image deployment/curso-contenedores \
+                            bootcamp-react=${DH_REPO}:${IMAGE_TAG}
+
+                            kubectl rollout status deployment/curso-contenedores
                         '''
                     }
                 }
