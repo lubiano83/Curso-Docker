@@ -42,6 +42,8 @@ spec:
       labels:
         app: curso-contenedores
     spec:
+      imagePullSecrets:
+        - name: regcred-dh
       containers:
         - name: bootcamp-react
           image: curso-contenedores:latest

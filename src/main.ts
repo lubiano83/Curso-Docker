@@ -172,7 +172,13 @@ import { ConfigService } from '@nestjs/config';
 // kubectl get deployments.apps => Lista los Deployments del namespace actual, mostrando las réplicas listas, actualizadas, disponibles y la antigüedad de cada Deployment.
 // kubectl get storageclasses => Lista las clases de almacenamiento disponibles en el clúster de Kubernetes, mostrando el proveedor de almacenamiento, la política de recuperación, el modo de vinculación de volúmenes y si permiten ampliar su capacidad.
 // kubectl describe pod curso-contenedores-postgres-7778ffd476-xsnvl => Muestra información detallada del pod de PostgreSQL, incluyendo su estado, configuración, contenedores, variables de entorno, recursos, volúmenes, comprobaciones de salud y eventos para diagnosticar posibles errores.
-// kubectl top =>
+// kubectl top => Muestra el consumo actual de CPU y memoria de los nodos o pods del clúster de Kubernetes. Requiere Metrics Server instalado y funcionando.
+// kubectl top nodes => Muestra el consumo de CPU y memoria de cada nodo.
+// kubectl top pods => Muestra el consumo de CPU y memoria de cada pod del namespace actual.
+// kubectl top pods -A => Muestra el consumo de todos los pods de todos los namespaces.
+// kubectl top pods -n curso-k8s => Muestra el consumo de los pods del namespace especificado.
+// kubectl top pods --containers => Muestra el consumo individual de cada contenedor dentro de los pods.
+// kubectl create secret docker-registry regcred-dh --docker-server=https://index.docker.io/v1/ --docker-username=lubiano83 --docker-email=lubiano83@gmail.com --namespace curso-contenedores --docker-password=token-docker-hub => Crea un Secret llamado regcred-dh en el namespace curso-contenedores que almacena las credenciales de Docker Hub para permitir que Kubernetes descargue imágenes de repositorios privados.
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
