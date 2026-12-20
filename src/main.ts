@@ -185,7 +185,8 @@ import { ConfigService } from '@nestjs/config';
 // kubectl delete sa lubiano83-sa => Elimina la cuenta de servicio (ServiceAccount) llamada lubiano83-sa del namespace actual de Kubernetes.
 // kubectl api-versions => Lista los grupos y versiones de la API disponibles en el clúster de Kubernetes, permitiendo identificar los valores admitidos para apiVersion en los archivos YAML.
 // kubectl api-resources => Lista los tipos de recursos disponibles en el clúster de Kubernetes, mostrando su nombre, abreviatura, versión de API, si pertenecen a un namespace y su tipo (Kind).
-// // kubectl api-resources -o wide => Lista los tipos de recursos disponibles en Kubernetes con información ampliada, incluyendo las operaciones que admite cada recurso (get, list, create, update, patch, delete, watch) y sus categorías.
+// kubectl api-resources -o wide => Lista los tipos de recursos disponibles en Kubernetes con información ampliada, incluyendo las operaciones que admite cada recurso (get, list, create, update, patch, delete, watch) y sus categorías.
+// kubectl create token lubiano83-sa -n curso-contenedores --duration=8h => Solicita un token de autenticación temporal de 8 horas para la cuenta de servicio lubiano83-sa del namespace curso-contenedores, permitiendo acceder a la API de Kubernetes según los permisos asignados mediante RBAC.
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);

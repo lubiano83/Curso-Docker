@@ -19,8 +19,26 @@ metadata:
     description: "Role de ejemplo para un perfil de desarrollador"
 rules:
   - apiGroups: [""]
-    resources: ["pods", "configmaps", "secret"]
+    resources: ["pods", "configmaps"]
     verbs: ["get", "delete", "list"]
   - apiGroups: ["apps"]
     resources: ["deployments"]
     verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: developer-role-binding
+  namespace: curso-contenedores
+  labels:
+    app: curso-contenedores
+  annotations:
+    description: "Asigna un developer-role al ServiceAccount lubiano83-sa"
+subjects:
+  - kind: ServiceAccount
+    name: lubiano83-sa
+    namespace: curso-contenedores
+roleRef:
+  kind: Role
+  name: developer-role
+  apiGroup: rbac.authorization.k8s.io
