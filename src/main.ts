@@ -179,6 +179,7 @@ import { ConfigService } from '@nestjs/config';
 // kubectl top pods -n curso-k8s => Muestra el consumo de los pods del namespace especificado.
 // kubectl top pods --containers => Muestra el consumo individual de cada contenedor dentro de los pods.
 // kubectl create secret docker-registry regcred-dh --docker-server=https://index.docker.io/v1/ --docker-username=lubiano83 --docker-email=lubiano83@gmail.com --namespace curso-contenedores --docker-password=token-docker-hub => Crea un Secret llamado regcred-dh en el namespace curso-contenedores que almacena las credenciales de Docker Hub para permitir que Kubernetes descargue imágenes de repositorios privados.
+// kubectl set image => Actualiza la imagen de uno o más contenedores de un Deployment existente, iniciando el reemplazo de los pods según la estrategia de despliegue configurada.
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);

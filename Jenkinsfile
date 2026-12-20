@@ -7,6 +7,11 @@ pipeline {
         }
     }
 
+    enviroment {
+        DH_REPO= 'lubiano83/curso-contenedores'
+        K8S_NAMESPACE = 'curso-contenedores'
+    }
+
     stages {
         stage("Activación de pnpm") {
             steps {
@@ -40,12 +45,13 @@ pipeline {
                 container("buildkit") {
                     sh 'buildctl-daemonless.sh -v'
                     sh '''
+                    IMAGE_TAG="${GIT_COMMIT:0:7}"
                     export DOCKER_CONFIG=/docker-config/dockerhub
                     buildctl-daemonless.sh build \
                     --frontend dockerfile.v0 \
                     --local context=. \
                     --local dockerfile=. \
-                    --output type=image,"name=lubiano83/curso-contenedores:latest",push=true
+                    --output type=image,"name=${DH_REPO}:${IMAGE_TAG}",push=true
                     '''
                 }
             }
