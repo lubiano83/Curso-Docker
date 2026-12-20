@@ -66,12 +66,9 @@ pipeline {
                     ]) {
                         sh '''
                             IMAGE_TAG="${GIT_COMMIT:0:7}"
-
                             kubectl get deployments
-
                             kubectl set image deployment/curso-contenedores \
                             bootcamp-react=${DH_REPO}:${IMAGE_TAG}
-
                             kubectl rollout status deployment/curso-contenedores
                         '''
                     }

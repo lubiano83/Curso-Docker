@@ -181,6 +181,11 @@ import { ConfigService } from '@nestjs/config';
 // kubectl top pods --containers => Muestra el consumo individual de cada contenedor dentro de los pods.
 // kubectl create secret docker-registry regcred-dh --docker-server=https://index.docker.io/v1/ --docker-username=lubiano83 --docker-email=lubiano83@gmail.com --namespace curso-contenedores --docker-password=token-docker-hub => Crea un Secret llamado regcred-dh en el namespace curso-contenedores que almacena las credenciales de Docker Hub para permitir que Kubernetes descargue imágenes de repositorios privados.
 // kubectl set image => Actualiza la imagen de uno o más contenedores de un Deployment existente, iniciando el reemplazo de los pods según la estrategia de despliegue configurada.
+// kubectl create sa lubiano83-sa => Crea una cuenta de servicio (ServiceAccount) llamada lubiano83-sa en el namespace actual, que permite a los pods autenticarse ante la API de Kubernetes y acceder a recursos según los permisos asignados mediante RBAC.
+// kubectl delete sa lubiano83-sa => Elimina la cuenta de servicio (ServiceAccount) llamada lubiano83-sa del namespace actual de Kubernetes.
+// kubectl api-versions => Lista los grupos y versiones de la API disponibles en el clúster de Kubernetes, permitiendo identificar los valores admitidos para apiVersion en los archivos YAML.
+// kubectl api-resources => Lista los tipos de recursos disponibles en el clúster de Kubernetes, mostrando su nombre, abreviatura, versión de API, si pertenecen a un namespace y su tipo (Kind).
+// // kubectl api-resources -o wide => Lista los tipos de recursos disponibles en Kubernetes con información ampliada, incluyendo las operaciones que admite cada recurso (get, list, create, update, patch, delete, watch) y sus categorías.
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
