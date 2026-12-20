@@ -4,7 +4,7 @@ FROM node:24 AS builder
 WORKDIR /usr/app
 RUN corepack enable
 COPY . .
-RUN pnpm install--frozen-lockfile
+RUN pnpm install --frozen-lockfile
 RUN pnpm test
 RUN pnpm lint
 RUN pnpm build
