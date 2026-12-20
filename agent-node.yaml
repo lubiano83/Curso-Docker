@@ -50,5 +50,5 @@ volumes:
     secret:
       secretName: regcred-dh
       items:
-        - Key: .dockerconfigjson
+        - key: .dockerconfigjson
           path: config.json
