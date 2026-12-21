@@ -187,6 +187,7 @@ import { ConfigService } from '@nestjs/config';
 // kubectl api-resources => Lista los tipos de recursos disponibles en el clúster de Kubernetes, mostrando su nombre, abreviatura, versión de API, si pertenecen a un namespace y su tipo (Kind).
 // kubectl api-resources -o wide => Lista los tipos de recursos disponibles en Kubernetes con información ampliada, incluyendo las operaciones que admite cada recurso (get, list, create, update, patch, delete, watch) y sus categorías.
 // kubectl create token lubiano83-sa -n curso-contenedores --duration=8h => Solicita un token de autenticación temporal de 8 horas para la cuenta de servicio lubiano83-sa del namespace curso-contenedores, permitiendo acceder a la API de Kubernetes según los permisos asignados mediante RBAC.
+// kubectl describe secrets lubiano83-token => Muestra información detallada del Secret lubiano83-token en el namespace actual, incluyendo su tipo, etiquetas, anotaciones y datos asociados. Si es un token de ServiceAccount, puede mostrar el token de autenticación.
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);

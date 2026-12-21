@@ -8,6 +8,15 @@ metadata:
   annotations:
     description: "ServiceAccount de ejemplo para practicar RBAC"
 ---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: lubiano83-token
+  namespace: curso-contenedores
+  annotations:
+    kubernetes.io/service-account.name: lubiano83-sa
+type: kubernetes.io/service-account-token
+---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
